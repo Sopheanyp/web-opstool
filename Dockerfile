@@ -24,14 +24,14 @@ RUN apk add --no-cache \
     oniguruma-dev \
     sqlite-dev \
     && docker-php-ext-install -j$(nproc) \
-        mbstring \
-        xml \
-        curl \
-        zip \
-        ctype \
-        intl \
-        pdo_sqlite \
-        opcache \
+    mbstring \
+    xml \
+    curl \
+    zip \
+    ctype \
+    intl \
+    pdo_sqlite \
+    opcache \
     && mkdir -p /run/nginx
 
 # Install Composer
@@ -46,6 +46,15 @@ RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --pr
 # Copy application source and compiled frontend assets
 COPY . .
 COPY --from=assets /app/public/css/app.css ./public/css/app.css
+
+# Ensure bootstrap/cache and storage directories exist and are writable
+RUN mkdir -p /var/www/html/bootstrap/cache \
+    /var/www/html/storage/framework/sessions \
+    /var/www/html/storage/framework/views \
+    /var/www/html/storage/framework/cache \
+    /var/www/html/storage/logs \
+    && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
+    && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
 # Generate optimized autoloader
 RUN composer dump-autoload --optimize --no-dev
