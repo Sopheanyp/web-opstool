@@ -1,0 +1,46 @@
+<?php
+
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\Tools\DnsLookupController;
+use App\Http\Controllers\Tools\PasswordGeneratorController;
+use App\Http\Controllers\Tools\SecurityHeadersController;
+use App\Http\Controllers\Tools\ServerConfigController;
+use App\Http\Controllers\Tools\SslCheckerController;
+use Illuminate\Support\Facades\Route;
+
+// Home
+Route::get('/', [PageController::class, 'home'])->name('home');
+
+// Tool #1: SSL Certificate & Expiration Checker
+Route::get('/ssl-checker', [SslCheckerController::class, 'index'])->name('tools.ssl');
+
+// Tool #2: DNS & Propagation Lookup Tool
+Route::get('/dns-lookup', [DnsLookupController::class, 'index'])->name('tools.dns');
+
+// Tool #3: HTTP Security Headers & Status Checker
+Route::get('/security-headers', [SecurityHeadersController::class, 'index'])->name('tools.headers');
+
+// Tool #4: Password Generator & Strength Analyzer (Client-Side)
+Route::get('/password-generator', [PasswordGeneratorController::class, 'index'])->name('tools.password');
+
+// Tool #5: Nginx Server Block & Cron Job Generator (Client-Side)
+Route::get('/server-config-generator', [ServerConfigController::class, 'index'])->name('tools.server-config');
+
+// Legacy /tools/* redirects
+Route::prefix('tools')->name('tools.')->group(function () {
+    Route::redirect('/ssl-checker', '/ssl-checker', 301);
+    Route::redirect('/dns-lookup', '/dns-lookup', 301);
+    Route::redirect('/security-headers', '/security-headers', 301);
+    Route::redirect('/password-generator', '/password-generator', 301);
+    Route::redirect('/nginx-cron-generator', '/server-config-generator', 301);
+});
+
+// Compliance & Static Pages
+Route::get('/about', [PageController::class, 'about'])->name('pages.about');
+Route::get('/contact', [PageController::class, 'contact'])->name('pages.contact');
+Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('pages.privacy');
+Route::get('/terms', [PageController::class, 'terms'])->name('pages.terms');
+
+// Dynamic XML Sitemap
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
