@@ -1,44 +1,71 @@
+# Stage 1: Build Tailwind CSS assets
+FROM node:20-alpine AS assets
+
+WORKDIR /app
+COPY package.json package-lock.json tailwind.config.js ./
+COPY resources/ ./resources/
+COPY app/ ./app/
+RUN npm ci && npm run build
+
+# Stage 2: Production PHP-FPM + Nginx + Supervisor image
 FROM php:8.3-fpm-alpine
 
-# Install system dependencies and PHP extensions needed for Laravel & network diagnostics
+# Install Nginx, Supervisor, system libraries, and PHP extension dependencies
 RUN apk add --no-cache \
-    bash \
+    nginx \
+    supervisor \
     curl \
-    git \
+    openssl \
+    ca-certificates \
+    curl-dev \
     icu-dev \
+    libxml2-dev \
     libzip-dev \
     oniguruma-dev \
-    openssl-dev \
     sqlite-dev \
-    unzip \
     && docker-php-ext-install -j$(nproc) \
+        mbstring \
+        xml \
+        curl \
+        zip \
         ctype \
         intl \
-        mbstring \
         pdo_sqlite \
-        zip
+        opcache \
+    && mkdir -p /run/nginx
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
-# Copy composer manifest first for better layer caching
-COPY composer.json ./
+# Install production PHP dependencies first for layer caching
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts --no-autoloader --no-interaction --prefer-dist
 
-# Copy application source
+# Copy application source and compiled frontend assets
 COPY . .
+COPY --from=assets /app/public/css/app.css ./public/css/app.css
 
-# Ensure Laravel writable directories exist
+# Generate optimized autoloader
+RUN composer dump-autoload --optimize --no-dev
+
+# Configure Nginx, Supervisor, OPcache, and Entrypoint
+COPY docker/nginx.conf /etc/nginx/http.d/default.conf.template
+COPY docker/supervisord.conf /etc/supervisord.conf
+COPY docker/php/opcache.ini /usr/local/etc/php/conf.d/opcache.ini
+COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+# Ensure Laravel writable directories exist with proper permissions
 RUN mkdir -p storage/framework/cache/data \
     storage/framework/sessions \
     storage/framework/views \
     storage/logs \
     bootstrap/cache \
-    && chmod -R 775 storage bootstrap/cache \
-    && chmod +x /var/www/html/docker/php/entrypoint.sh
+    && chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
 
-EXPOSE 9000
+EXPOSE 8080
 
-ENTRYPOINT ["/var/www/html/docker/php/entrypoint.sh"]
-CMD ["php-fpm"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
