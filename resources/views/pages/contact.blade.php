@@ -8,7 +8,7 @@
         <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Contact Us</h1>
         <p class="mt-3 text-slate-600 dark:text-slate-300">
             Have a question, bug report, or tool suggestion? Send us a message below or email us directly at
-            <a href="mailto:{{ config('services.contact.email') }}" class="font-medium text-indigo-600 dark:text-indigo-400 hover:underline">{{ config('services.contact.email') }}</a>.
+            <a href="mailto:admin@opstools.site" class="font-medium text-indigo-600 dark:text-indigo-400 hover:underline">admin@opstools.site</a>.
         </p>
 
         <div id="contact-feedback" class="hidden mt-6 rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/40 p-4 text-sm text-emerald-800 dark:text-emerald-200" role="status">
