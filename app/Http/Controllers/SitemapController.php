@@ -12,18 +12,19 @@ class SitemapController extends Controller
     public function index(): Response
     {
         $lastmod = now()->toAtomString();
+        $baseUrl = 'https://opstools.site';
 
         $urls = [
-            ['loc' => route('home'), 'changefreq' => 'weekly', 'priority' => '1.0'],
-            ['loc' => route('tools.ssl'), 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => route('tools.dns'), 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => route('tools.headers'), 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => route('tools.password'), 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => route('tools.server-config'), 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['loc' => route('pages.about'), 'changefreq' => 'monthly', 'priority' => '0.5'],
-            ['loc' => route('pages.contact'), 'changefreq' => 'monthly', 'priority' => '0.5'],
-            ['loc' => route('pages.privacy'), 'changefreq' => 'monthly', 'priority' => '0.5'],
-            ['loc' => route('pages.terms'), 'changefreq' => 'monthly', 'priority' => '0.5'],
+            ['loc' => $baseUrl . route('home', [], false), 'changefreq' => 'weekly', 'priority' => '1.0'],
+            ['loc' => $baseUrl . route('tools.ssl', [], false), 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . route('tools.dns', [], false), 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . route('tools.headers', [], false), 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . route('tools.password', [], false), 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . route('tools.server-config', [], false), 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => $baseUrl . route('pages.about', [], false), 'changefreq' => 'monthly', 'priority' => '0.5'],
+            ['loc' => $baseUrl . route('pages.contact', [], false), 'changefreq' => 'monthly', 'priority' => '0.5'],
+            ['loc' => $baseUrl . route('pages.privacy', [], false), 'changefreq' => 'monthly', 'priority' => '0.5'],
+            ['loc' => $baseUrl . route('pages.terms', [], false), 'changefreq' => 'monthly', 'priority' => '0.5'],
         ];
 
         $xml = ['<?xml version="1.0" encoding="UTF-8"?>'];

@@ -146,9 +146,11 @@
     </section>
 
     {{-- Monetization: Affiliate CTA --}}
-    <div class="mt-8">
-        <x-affiliate-cta tool="ssl" />
-    </div>
+    @if(config('app.show_affiliates'))
+        <div class="mt-8">
+            <x-affiliate-cta tool="ssl" />
+        </div>
+    @endif
 
     {{-- Internal Links to DNS Lookup & Security Headers --}}
     <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">

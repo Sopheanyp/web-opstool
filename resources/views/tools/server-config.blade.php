@@ -265,9 +265,11 @@
     </section>
 
     {{-- Monetization: Affiliate CTA --}}
-    <div class="mt-8">
-        <x-affiliate-cta tool="server_config" />
-    </div>
+    @if(config('app.show_affiliates'))
+        <div class="mt-8">
+            <x-affiliate-cta tool="server_config" />
+        </div>
+    @endif
 
     {{-- Internal Links to SSL Checker & DNS Lookup --}}
     <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">

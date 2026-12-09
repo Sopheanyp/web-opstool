@@ -4,9 +4,10 @@
 
 @php
     $affiliate = config("monetization.affiliates.{$tool}");
+    $affiliateUrl = is_array($affiliate) ? trim((string) ($affiliate['url'] ?? '')) : '';
 @endphp
 
-@if(is_array($affiliate))
+@if(config('app.show_affiliates') && is_array($affiliate) && $affiliateUrl !== '' && $affiliateUrl !== '#')
     <aside aria-label="Recommended Partner" class="rounded-2xl border border-indigo-200/70 dark:border-indigo-900/60 bg-gradient-to-br from-white via-slate-50 to-indigo-50/50 dark:from-slate-900 dark:via-slate-900/90 dark:to-indigo-950/30 p-5 sm:p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
@@ -28,9 +29,9 @@
             </div>
 
             <div class="shrink-0">
-                <a href="{{ $affiliate['url'] ?? '#' }}"
+                <a href="{{ $affiliateUrl }}"
                    target="_blank"
-                   rel="noopener noreferrer sponsored"
+                   rel="nofollow sponsored noopener noreferrer"
                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors">
                     <span>{{ $affiliate['cta_text'] ?? 'Learn More' }}</span>
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">

@@ -174,6 +174,9 @@
                     <a href="{{ route('pages.terms') }}" class="text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors">Terms of Service</a>
                 </nav>
             </div>
+            <p class="mt-4 text-center md:text-left text-xs text-slate-400 dark:text-slate-500">
+                Affiliate Disclosure: OpsTools participates in affiliate marketing programs and may earn a commission from qualifying purchases at no additional cost to you.
+            </p>
         </div>
     </footer>
 

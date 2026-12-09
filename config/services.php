@@ -6,6 +6,6 @@ return [
         'client_id' => env('ADSENSE_CLIENT_ID', ''),
     ],
     'contact' => [
-        'email' => env('CONTACT_EMAIL', 'support@opstools.example'),
+        'email' => env('CONTACT_EMAIL', 'admin@opstools.site'),
     ],
 ];

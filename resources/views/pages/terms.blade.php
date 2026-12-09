@@ -34,7 +34,16 @@
         <section class="space-y-2">
             <h2 class="text-xl font-semibold text-slate-900 dark:text-white">4. Limitation of Liability</h2>
             <p>
-                In no event shall OpsTools Diagnostics be liable for any indirect, incidental, or consequential damages arising from the use or inability to use our tools.
+                In no event shall OpsTools Diagnostics (opstools.site) be liable for any indirect, incidental, or consequential damages arising from the use or inability to use our tools.
+            </p>
+        </section>
+
+        <section class="space-y-2">
+            <h2 class="text-xl font-semibold text-slate-900 dark:text-white">5. Contact</h2>
+            <p>
+                Questions regarding these Terms of Service may be sent via our
+                <a href="{{ route('pages.contact') }}" class="text-indigo-600 dark:text-indigo-400 hover:underline">Contact Us</a>
+                page or to <a href="mailto:admin@opstools.site" class="text-indigo-600 dark:text-indigo-400 hover:underline">admin@opstools.site</a>.
             </p>
         </section>
     </article>

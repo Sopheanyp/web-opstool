@@ -124,9 +124,11 @@
     </section>
 
     {{-- Monetization: Affiliate CTA --}}
-    <div class="mt-8">
-        <x-affiliate-cta tool="dns" />
-    </div>
+    @if(config('app.show_affiliates'))
+        <div class="mt-8">
+            <x-affiliate-cta tool="dns" />
+        </div>
+    @endif
 
     {{-- Internal Link Banner to SSL Checker --}}
     <div class="mt-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900/50 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

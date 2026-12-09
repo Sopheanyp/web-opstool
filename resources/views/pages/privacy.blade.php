@@ -39,10 +39,19 @@
         </section>
 
         <section class="space-y-2">
-            <h2 class="text-xl font-semibold text-slate-900 dark:text-white">4. Contact</h2>
+            <h2 class="text-xl font-semibold text-slate-900 dark:text-white">4. Affiliate Disclosure</h2>
+            <p>
+                OpsTools participates in affiliate marketing programs and may earn a commission from qualifying purchases made through links on this site at no additional cost to you.
+            </p>
+        </section>
+
+        <section class="space-y-2">
+            <h2 class="text-xl font-semibold text-slate-900 dark:text-white">5. Contact</h2>
             <p>
                 If you have questions about this Privacy Policy, please contact us via our
-                <a href="{{ route('pages.contact') }}" class="text-indigo-600 dark:text-indigo-400 hover:underline">Contact Us</a> page.
+                <a href="{{ route('pages.contact') }}" class="text-indigo-600 dark:text-indigo-400 hover:underline">Contact Us</a>
+                page or by email at
+                <a href="mailto:admin@opstools.site" class="text-indigo-600 dark:text-indigo-400 hover:underline">admin@opstools.site</a>.
             </p>
         </section>
     </article>
