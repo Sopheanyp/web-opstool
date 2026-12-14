@@ -18,6 +18,11 @@
     <meta property="og:site_name" content="{{ config('app.name', 'OpsTools Diagnostics') }}">
 
     {{-- Early theme initialization to prevent flash of unstyled content --}}
+
+    <!-- adsebse -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2374164363746958"
+     crossorigin="anonymous"></script>
+
     <script>
         (function () {
             const stored = localStorage.getItem('opstools_theme');
