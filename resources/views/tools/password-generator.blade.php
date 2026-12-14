@@ -7,6 +7,11 @@
     <script type="application/ld+json">
         {!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
+    @if(!empty($faqSchema))
+        <script type="application/ld+json">
+            {!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+        </script>
+    @endif
 @endsection
 
 @section('content')
@@ -286,27 +291,36 @@
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
 
-            <div class="space-y-4">
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">1. What is the minimum recommended password length in 2026?</h3>
-                    <p class="mt-1.5 text-sm">
+            <div class="space-y-3">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4" open>
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>What is the minimum recommended password length?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         For general accounts, aim for at least <strong>14 to 16 characters</strong> with a mixed character pool (around 90+ bits of entropy). For high-value targets such as root SSH keys, database master passwords, or password manager vaults, use <strong>20 to 32 characters</strong>.
                     </p>
-                </div>
+                </details>
 
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">2. Why should I exclude ambiguous characters like l, 1, I, O, and 0?</h3>
-                    <p class="mt-1.5 text-sm">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>Why should I exclude ambiguous characters like l, 1, I, O, and 0?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         When configuring servers over a terminal, reading recovery codes from a phone, or typing credentials into a BIOS/KVM console without copy-paste, visually similar glyphs (<code class="font-mono text-xs">l</code> vs <code class="font-mono text-xs">1</code> vs <code class="font-mono text-xs">I</code>, and <code class="font-mono text-xs">O</code> vs <code class="font-mono text-xs">0</code>) frequently cause lockouts. Excluding those 5 characters slightly reduces the pool size while dramatically improving human readability.
                     </p>
-                </div>
+                </details>
 
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">3. Does the Strength Analyzer send my password to your server?</h3>
-                    <p class="mt-1.5 text-sm">
-                        No. All entropy calculations, pool size checks, and crack-time estimates run strictly in client-side JavaScript inside your browser tab. You can verify this by opening your browser's Network tab in DevTools while typing or generating passwords—no XHR or fetch requests are ever sent.
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>Does the Strength Analyzer send my password to your server?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
+                        No. All password generation (via <code class="font-mono text-xs">window.crypto.getRandomValues</code>), entropy calculations, pool size checks, and crack-time estimates run strictly in client-side JavaScript inside your browser tab.
                     </p>
-                </div>
+                </details>
             </div>
         </section>
     </article>

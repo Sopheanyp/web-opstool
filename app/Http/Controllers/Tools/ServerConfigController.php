@@ -12,8 +12,8 @@ class ServerConfigController extends Controller
 {
     public function index(): View
     {
-        $title = 'Nginx Server Block & Cron Job Generator — Free DevOps Tool | OpsTools';
-        $metaDescription = 'Generate production-ready Laravel/PHP Nginx server blocks with HTTPS, Gzip, and security headers, plus human-readable Linux Cron job expressions in your browser.';
+        $title = 'Nginx Config & Crontab Syntax Generator for SysAdmins | OpsTools';
+        $metaDescription = 'Build clean Nginx server blocks with SSL and reverse proxy rules, or validate cron schedule expressions in seconds.';
 
         $schema = [
             '@context' => 'https://schema.org',
@@ -31,6 +31,37 @@ class ServerConfigController extends Controller
             ],
         ];
 
-        return view('tools.server-config', compact('title', 'metaDescription', 'schema'));
+        $faqSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => [
+                [
+                    '@type' => 'Question',
+                    'name' => 'How do I test an Nginx configuration before reloading?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'Always run sudo nginx -t after saving your server block. It validates syntax and file paths without interrupting live traffic. If it reports syntax is ok, apply changes gracefully with sudo systemctl reload nginx.',
+                    ],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Why does the Cron line end with >> /dev/null 2>&1?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'By default, cron emails any stdout or stderr output to the local user mailbox. Redirecting both standard output (>> /dev/null) and standard error (2>&1) prevents local mail spools from filling up disk space on production servers.',
+                    ],
+                ],
+                [
+                    '@type' => 'Question',
+                    'name' => 'Should I update PHP upload_max_filesize in addition to Nginx?',
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text' => 'Yes. Setting client_max_body_size in Nginx allows the request body through the proxy, but PHP-FPM also enforces upload_max_filesize and post_max_size in php.ini. Match all three values to avoid 413 or upload truncation errors.',
+                    ],
+                ],
+            ],
+        ];
+
+        return view('tools.server-config', compact('title', 'metaDescription', 'schema', 'faqSchema'));
     }
 }

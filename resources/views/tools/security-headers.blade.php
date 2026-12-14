@@ -7,6 +7,11 @@
     <script type="application/ld+json">
         {!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
+    @if(!empty($faqSchema))
+        <script type="application/ld+json">
+            {!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+        </script>
+    @endif
 @endsection
 
 @section('content')
@@ -170,27 +175,36 @@
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
 
-            <div class="space-y-4">
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">1. How is the Security Grade (A+ to F) calculated?</h3>
-                    <p class="mt-1.5 text-sm">
+            <div class="space-y-3">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4" open>
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>How is the Security Grade (A+ to F) calculated?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         We evaluate 6 core security headers: <code class="font-mono text-xs">Strict-Transport-Security</code>, <code class="font-mono text-xs">Content-Security-Policy</code>, <code class="font-mono text-xs">X-Frame-Options</code>, <code class="font-mono text-xs">X-Content-Type-Options</code>, <code class="font-mono text-xs">Referrer-Policy</code>, and <code class="font-mono text-xs">Permissions-Policy</code>. Sites with all 6 earn an <strong>A+</strong>, 5 earn an <strong>A</strong>, 4 earn a <strong>B</strong>, 3 earn a <strong>C</strong>, 1–2 earn a <strong>D</strong>, and 0 earn an <strong>F</strong>.
                     </p>
-                </div>
+                </details>
 
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">2. Will adding Content-Security-Policy break my existing site?</h3>
-                    <p class="mt-1.5 text-sm">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>Will adding Content-Security-Policy break my existing site?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         A strict CSP can block inline scripts or third-party analytics if not whitelisted. Start by deploying <code class="font-mono text-xs">Content-Security-Policy-Report-Only</code> in staging to identify required origins before enforcing the policy in production.
                     </p>
-                </div>
+                </details>
 
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">3. Where should I add security headers in a Laravel + Nginx stack?</h3>
-                    <p class="mt-1.5 text-sm">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>Where should I add security headers in a Laravel + Nginx stack?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         You can add them directly inside your Nginx <code class="font-mono text-xs">server</code> block using <code class="font-mono text-xs">add_header ... always;</code> or via Laravel middleware. Configuring them in Nginx ensures static files and error pages also receive the headers.
                     </p>
-                </div>
+                </details>
             </div>
         </section>
     </article>

@@ -7,6 +7,11 @@
     <script type="application/ld+json">
         {!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
+    @if(!empty($faqSchema))
+        <script type="application/ld+json">
+            {!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+        </script>
+    @endif
 @endsection
 
 @section('content')
@@ -184,27 +189,36 @@
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
 
-            <div class="space-y-4">
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">1. Why does my CNAME record not appear on the root domain?</h3>
-                    <p class="mt-1.5 text-sm">
+            <div class="space-y-3">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4" open>
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>Why does my CNAME record not appear on the root domain?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         Per DNS RFC standards, a <code class="font-mono text-xs">CNAME</code> cannot coexist with other records (like <code class="font-mono text-xs">NS</code> or <code class="font-mono text-xs">MX</code>) at the zone apex (root domain). Modern DNS providers work around this using proprietary <code class="font-mono text-xs">ALIAS</code> or <code class="font-mono text-xs">ANAME</code> flattening that returns <code class="font-mono text-xs">A</code>/<code class="font-mono text-xs">AAAA</code> records to clients.
                     </p>
-                </div>
+                </details>
 
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">2. How do MX priority numbers work?</h3>
-                    <p class="mt-1.5 text-sm">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>How do MX priority numbers work?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         Lower priority numbers indicate higher preference. For example, an MX record with priority <code class="font-mono text-xs">10</code> is tried before a backup server with priority <code class="font-mono text-xs">20</code>.
                     </p>
-                </div>
+                </details>
 
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">3. What is a good TTL value for production domains?</h3>
-                    <p class="mt-1.5 text-sm">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>What is a good TTL value for production domains?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         For stable records, <code class="font-mono text-xs">3600</code> seconds (1 hour) to <code class="font-mono text-xs">14400</code> seconds (4 hours) balances fast failover with low DNS query overhead. Use <code class="font-mono text-xs">300</code> seconds (5 minutes) if you rely on automated DNS-based failover.
                     </p>
-                </div>
+                </details>
             </div>
         </section>
     </article>

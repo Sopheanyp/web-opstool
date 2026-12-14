@@ -7,6 +7,11 @@
     <script type="application/ld+json">
         {!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
+    @if(!empty($faqSchema))
+        <script type="application/ld+json">
+            {!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+        </script>
+    @endif
 @endsection
 
 @section('content')
@@ -328,27 +333,36 @@
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
 
-            <div class="space-y-4">
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">1. How do I test an Nginx configuration before reloading?</h3>
-                    <p class="mt-1.5 text-sm">
+            <div class="space-y-3">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4" open>
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>How do I test an Nginx configuration before reloading?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         Always run <code class="font-mono text-xs">sudo nginx -t</code> after saving your server block. It validates syntax and file paths without interrupting live traffic. If it reports <code class="font-mono text-xs">syntax is ok</code>, apply changes gracefully with <code class="font-mono text-xs">sudo systemctl reload nginx</code>.
                     </p>
-                </div>
+                </details>
 
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">2. Why does the Cron line end with &gt;&gt; /dev/null 2&gt;&amp;1?</h3>
-                    <p class="mt-1.5 text-sm">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>Why does the Cron line end with &gt;&gt; /dev/null 2&gt;&amp;1?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         By default, cron emails any stdout or stderr output to the local user's mailbox. Redirecting both standard output (<code class="font-mono text-xs">&gt;&gt; /dev/null</code>) and standard error (<code class="font-mono text-xs">2&gt;&amp;1</code>) prevents local mail spools from filling up disk space on production servers.
                     </p>
-                </div>
+                </details>
 
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">3. Should I update PHP's upload_max_filesize in addition to Nginx?</h3>
-                    <p class="mt-1.5 text-sm">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>Should I update PHP's upload_max_filesize in addition to Nginx?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
                         Yes. Setting <code class="font-mono text-xs">client_max_body_size</code> in Nginx allows the request body through the proxy, but PHP-FPM also enforces <code class="font-mono text-xs">upload_max_filesize</code> and <code class="font-mono text-xs">post_max_size</code> in <code class="font-mono text-xs">php.ini</code>. Match all three values to avoid <code class="font-mono text-xs">413</code> or upload truncation errors.
                     </p>
-                </div>
+                </details>
             </div>
         </section>
     </article>

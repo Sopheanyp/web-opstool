@@ -7,6 +7,11 @@
     <script type="application/ld+json">
         {!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
+    @if(!empty($faqSchema))
+        <script type="application/ld+json">
+            {!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+        </script>
+    @endif
 @endsection
 
 @section('content')
@@ -209,27 +214,36 @@
         <section class="space-y-4">
             <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Frequently Asked Questions</h2>
 
-            <div class="space-y-4">
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">1. When should I renew my SSL certificate?</h3>
-                    <p class="mt-1.5 text-sm">
-                        Most automated ACME clients renew certificates when <strong>30 days</strong> remain (roughly two-thirds of a 90-day Let's Encrypt certificate's lifetime). Our checker flags any certificate under 30 days as <em>Expiring Soon</em> so you have ample time to investigate renewal issues.
+            <div class="space-y-3">
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4" open>
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>How do I check when my SSL certificate expires?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
+                        Enter your domain name above and click <strong>Check SSL</strong>. OpsTools connects directly to port <code class="font-mono text-xs">443</code>, reads the live X.509 certificate, and displays the exact <code class="font-mono text-xs">Valid From</code>, <code class="font-mono text-xs">Valid To</code>, and remaining days before expiration—flagging certificates under 30 days as <em>Expiring Soon</em>.
                     </p>
-                </div>
+                </details>
 
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">2. Can this tool inspect expired or self-signed certificates?</h3>
-                    <p class="mt-1.5 text-sm">
-                        Yes. Our inspector captures the peer certificate during the TLS handshake even when the certificate is expired or self-signed, allowing you to view the exact expiration date, issuer, and serial number for troubleshooting.
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>What causes an incomplete SSL certificate chain?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
+                        An incomplete chain occurs when a web server serves only the leaf domain certificate without bundling the intermediate Certificate Authority (CA) certificates. While some desktop browsers cache intermediates, mobile clients, <code class="font-mono text-xs">curl</code>, and API consumers will reject the connection until the full chain is configured.
                     </p>
-                </div>
+                </details>
 
-                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
-                    <h3 class="text-base font-semibold text-slate-900 dark:text-white">3. What are Subject Alternative Names (SANs)?</h3>
-                    <p class="mt-1.5 text-sm">
-                        SANs list every domain and wildcard (such as <code class="font-mono text-xs">*.example.com</code>) that a single SSL certificate is valid for. Modern browsers rely on the SAN extension rather than the legacy Common Name (CN) field when validating hostnames.
+                <details class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/50 p-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-semibold text-slate-900 dark:text-white">
+                        <span>Does this SSL check store my domain data?</span>
+                        <span class="text-slate-400 transition-transform group-open:rotate-180">&#9662;</span>
+                    </summary>
+                    <p class="mt-2.5 text-sm">
+                        No. Lookups are executed on demand against the public TLS endpoint and returned directly to your browser without persisting submitted domain names or certificate results to a database.
                     </p>
-                </div>
+                </details>
             </div>
         </section>
     </article>
