@@ -121,7 +121,7 @@
     </section>
 
     {{-- Monetization: Affiliate CTA --}}
-    @if(config('app.show_affiliates'))
+    @if(config('app.show_affiliates') && filled(config('services.affiliates.security_headers')) && config('services.affiliates.security_headers') !== '#')
         <div class="mt-8">
             <x-affiliate-cta tool="headers" />
         </div>

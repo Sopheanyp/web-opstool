@@ -146,7 +146,7 @@
     </section>
 
     {{-- Monetization: Affiliate CTA --}}
-    @if(config('app.show_affiliates'))
+    @if(config('app.show_affiliates') && filled(config('services.affiliates.ssl')) && config('services.affiliates.ssl') !== '#')
         <div class="mt-8">
             <x-affiliate-cta tool="ssl" />
         </div>

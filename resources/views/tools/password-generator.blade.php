@@ -230,7 +230,7 @@
     </div>
 
     {{-- Monetization: Affiliate CTA --}}
-    @if(config('app.show_affiliates'))
+    @if(config('app.show_affiliates') && filled(config('services.affiliates.password')) && config('services.affiliates.password') !== '#')
         <div class="mt-8">
             <x-affiliate-cta tool="password" />
         </div>

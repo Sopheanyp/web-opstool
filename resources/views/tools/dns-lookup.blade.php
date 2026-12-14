@@ -124,7 +124,7 @@
     </section>
 
     {{-- Monetization: Affiliate CTA --}}
-    @if(config('app.show_affiliates'))
+    @if(config('app.show_affiliates') && filled(config('services.affiliates.dns')) && config('services.affiliates.dns') !== '#')
         <div class="mt-8">
             <x-affiliate-cta tool="dns" />
         </div>

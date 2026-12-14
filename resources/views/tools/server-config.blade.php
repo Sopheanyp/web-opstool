@@ -265,7 +265,7 @@
     </section>
 
     {{-- Monetization: Affiliate CTA --}}
-    @if(config('app.show_affiliates'))
+    @if(config('app.show_affiliates') && filled(config('services.affiliates.nginx_cron')) && config('services.affiliates.nginx_cron') !== '#')
         <div class="mt-8">
             <x-affiliate-cta tool="server_config" />
         </div>

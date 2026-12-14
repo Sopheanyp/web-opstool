@@ -3,8 +3,16 @@
 ])
 
 @php
+    $serviceKeyMap = [
+        'ssl' => 'ssl',
+        'dns' => 'dns',
+        'headers' => 'security_headers',
+        'password' => 'password',
+        'server_config' => 'nginx_cron',
+    ];
+    $serviceKey = $serviceKeyMap[$tool] ?? $tool;
     $affiliate = config("monetization.affiliates.{$tool}");
-    $affiliateUrl = is_array($affiliate) ? trim((string) ($affiliate['url'] ?? '')) : '';
+    $affiliateUrl = trim((string) config("services.affiliates.{$serviceKey}", ''));
 @endphp
 
 @if(config('app.show_affiliates') && is_array($affiliate) && $affiliateUrl !== '' && $affiliateUrl !== '#')
@@ -31,7 +39,7 @@
             <div class="shrink-0">
                 <a href="{{ $affiliateUrl }}"
                    target="_blank"
-                   rel="nofollow sponsored noopener noreferrer"
+                   rel="nofollow sponsored noopener"
                    class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 transition-colors">
                     <span>{{ $affiliate['cta_text'] ?? 'Learn More' }}</span>
                     <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
