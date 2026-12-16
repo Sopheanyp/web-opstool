@@ -104,6 +104,10 @@
                             {{ $item['label'] }}
                         </a>
                     @endforeach
+                    <a href="{{ route('guides.index') }}"
+                       class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ request()->routeIs('guides.*') ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70' }}">
+                        Guides
+                    </a>
                 </nav>
 
                 {{-- Right Controls: Theme Toggle & Mobile Menu Button --}}
@@ -144,6 +148,10 @@
                     {{ $item['label'] }}
                 </a>
             @endforeach
+            <a href="{{ route('guides.index') }}"
+               class="block px-3 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('guides.*') ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70' }}">
+                Guides
+            </a>
         </nav>
     </header>
 
@@ -173,6 +181,7 @@
                 </div>
 
                 <nav aria-label="Footer Compliance Links" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+                    <a href="{{ route('guides.index') }}" class="text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors">Guides</a>
                     <a href="{{ route('pages.about') }}" class="text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors">About Us</a>
                     <a href="{{ route('pages.contact') }}" class="text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors">Contact Us</a>
                     <a href="{{ route('pages.privacy') }}" class="text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition-colors">Privacy Policy</a>

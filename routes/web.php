@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\GuideController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SitemapController;
@@ -37,6 +38,17 @@ Route::prefix('tools')->name('tools.')->group(function () {
     Route::redirect('/password-generator', '/password-generator', 301);
     Route::redirect('/nginx-cron-generator', '/server-config-generator', 301);
 });
+
+// Technical Guides & Cheatsheets
+Route::get('/guides', [GuideController::class, 'index'])->name('guides.index');
+Route::get('/guides/{slug}', [GuideController::class, 'show'])
+    ->whereIn('slug', [
+        'check-ssl-certificate-expiry-and-chain',
+        'dns-propagation-and-record-lookup-guide',
+        'essential-http-security-headers-guide',
+        'linux-crontab-syntax-cheatsheet',
+    ])
+    ->name('guides.show');
 
 // Compliance & Static Pages
 Route::get('/about', [PageController::class, 'about'])->name('pages.about');
